@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>CUgaming — Session</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    canvas, video { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    #hud { position: fixed; top: 10px; left: 10px; font: 12px system-ui; color: #cfd8e3; background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; pointer-events: none; }
+    #hud .ok { color: #4ade80; } #hud .warn { color: #fbbf24; } #hud .bad { color: #f87171; }
+    #connect { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #e6edf3; font-family: system-ui; background: #0d1117; }
+    #connect button { background: #238636; color: #fff; border: none; border-radius: 8px; padding: 12px 22px; font-size: 16px; font-weight: 700; }
+    /* Mobile virtual controls */
+    #touchToggle { position: fixed; right: 12px; bottom: 12px; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: 22px; display: none; z-index: 30; }
+    #mobileControls { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 20; }
+    #mobileControls.show { display: block; }
+    #joyBase { position: fixed; left: 24px; bottom: 24px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25); pointer-events: auto; touch-action: none; }
+    #joyKnob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.35); transform: translate(-50%,-50%); }
+    .abtn { position: fixed; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.3); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: auto; touch-action: none; }
+    #btnA { right: 28px; bottom: 104px; } #btnB { right: 104px; bottom: 52px; }
+    #btnX { right: 28px; bottom: 24px; } #btnY { right: 104px; bottom: 156px; }
+    #lockHint { position: fixed; top: 10px; right: 10px; font: 12px system-ui; color: #9da7b3; background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div id="stage"><video id="video" autoplay muted playsinline></video></div>
+  <div id="hud">CUgaming <span id="hudState">connecting…</span></div>
+  <div id="lockHint" style="display:none">Click to lock mouse · G toggles · Esc releases</div>
+
+  <div id="connect">
+    <div style="font-size:20px;font-weight:800">Remote play</div>
+    <div id="connectMsg" style="color:#8b949e">Loading session…</div>
+    <button id="startBtn" style="display:none">Connect</button>
+  </div>
+
+  <!-- mobile -->
+  <button id="touchToggle" title="Controls">⚙</button>
+  <div id="mobileControls">
+    <div id="joyBase"><div id="joyKnob"></div></div>
+    <div id="btnA" class="abtn">A</div>
+    <div id="btnB" class="abtn">B</div>
+    <div id="btnX" class="abtn">X</div>
+    <div id="btnY" class="abtn">Y</div>
+  </div>
+
+  <script src="/ui/session.js"></script>
+</body>
+</html>

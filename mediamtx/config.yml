@@ -1,0 +1,30 @@
+# MediaMTX for CUgaming — RTSP in (from game containers) -> WebRTC/HLS out (browser).
+logLevel: info
+logDestinations: [stdout]
+
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcEncryption: no
+# ICE host candidate is left default; behind Cloudflare the WebRTC media is
+# only reachable on LAN/localhost. For internet play, HLS is the reliable path.
+
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigin: '*'
+hlsAlwaysRemux: yes
+hlsVariant: lowLatency
+hlsSegmentCount: 3
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+
+api: yes
+apiAddress: :9997
+
+# Dynamic paths: any publisher (game) may publish to /<token> and any reader
+# (browser) may read it. Auth is at the CUgaming layer via unguessable tokens.
+pathDefaults:
+  source: publisher

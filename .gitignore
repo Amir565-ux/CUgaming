@@ -1,0 +1,15 @@
+# Local development data and secrets
+.dev-data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+dist/
+build/
+coverage/
+.remote-mcp/

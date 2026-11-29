@@ -1,0 +1,12 @@
+{
+  "name": "cugaming",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node backend/server.js",
+    "cli": "node cli/cugaming.js",
+    "test": "node --test tests/"
+  },
+  "engines": { "node": ">=18" }
+}

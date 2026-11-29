@@ -1,0 +1,72 @@
+version: "3.8"
+services:
+  api:
+    image: node:20-alpine
+    restart: unless-stopped
+    environment:
+      - CUGAMING_DATA=/data
+      - CUGAMING_API_HOST=api
+      - CUGAMING_API_PORT=8790
+      - CUGAMING_MEDIA_HOST=mediamtx
+      - CUGAMING_MEDIA_RTSP=8554
+      - CUGAMING_MEDIA_WEBRTC=8889
+      - CUGAMING_MEDIA_API=9997
+      - CUGAMING_DASHBOARD_PORT=3000
+      - CUGAMING_USER=${CUGAMING_USER:-admin}
+      - CUGAMING_PASS=${CUGAMING_PASS:-changeme}
+      - CUGAMING_DOCKER=1
+      - CUGAMING_NVIDIA=${CUGAMING_NVIDIA:-0}
+      - CUGAMING_NVIDIA_DEVICES=${CUGAMING_NVIDIA_DEVICES:-0}
+    ports:
+      - "8790:8790"   # API
+    volumes:
+      - cugaming-data:/data
+      - ./backend:/app/backend:ro
+      - ./common:/app/common:ro
+    working_dir: /app/backend
+    command: sh -c "npm install --omit=dev 2>/dev/null; node server.js"
+    depends_on:
+      - mediamtx
+      - cflared
+    networks: [cugaming]
+
+  mediamtx:
+    image: cugaming-mediamtx
+    build: ./mediamtx
+    restart: unless-stopped
+    ports:
+      - "8554:8554"   # RTSP
+      - "8888:8888"   # HLS (browser stream)
+      - "8889:8889"   # WebRTC input (optional)
+    volumes:
+      - ./mediamtx/config.yml:/mediamtx/config.yml:ro
+    networks: [cugaming]
+
+  cflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://api:8790
+    networks: [cugaming]
+
+  game:
+    image: cugaming-game
+    build: ./game
+    restart: unless-stopped
+    environment:
+      - CUGAMING_DATA=/data
+      - CUGAMING_TOKEN=${CUGAMING_TOKEN:-demo}
+      - CUGAMING_GPU=${CUGAMING_GPU:-swiftshader}
+    volumes:
+      - ./game:/app
+    depends_on:
+      - mediamtx
+      - api
+    networks: [cugaming]
+
+networks:
+  cugaming:
+    name: cugaming_default
+
+volumes:
+  cugaming-data:
+    external: true
